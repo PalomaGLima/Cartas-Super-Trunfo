@@ -1,0 +1,55 @@
+#include <stdio.h>
+
+typedef struct {
+    char codigo[4];
+    int populacao;
+    float area;
+    float pib;
+    int pontosTuristicos;
+    float densidade;
+    float pibPerCapita;
+} Carta;
+
+int main() {
+    Carta carta1, carta2;
+
+    printf("=== Cadastro da Carta 1 ===\n");
+    printf("Código: "); scanf(" %s", carta1.codigo);
+    printf("População: "); scanf("%d", &carta1.populacao);
+    printf("Área: "); scanf("%f", &carta1.area);
+    printf("PIB: "); scanf("%f", &carta1.pib);
+    printf("Pontos Turísticos: "); scanf("%d", &carta1.pontosTuristicos);
+
+    carta1.densidade = carta1.populacao / carta1.area;
+    carta1.pibPerCapita = carta1.pib / carta1.populacao;
+
+    printf("\n=== Cadastro da Carta 2 ===\n");
+    printf("Código: "); scanf(" %s", carta2.codigo);
+    printf("População: "); scanf("%d", &carta2.populacao);
+    printf("Área: "); scanf("%f", &carta2.area);
+    printf("PIB: "); scanf("%f", &carta2.pib);
+    printf("Pontos Turísticos: "); scanf("%d", &carta2.pontosTuristicos);
+
+    carta2.densidade = carta2.populacao / carta2.area;
+    carta2.pibPerCapita = carta2.pib / carta2.populacao;
+
+    printf("\n--- Carta 1 ---\n");
+    printf("Código: %s\n", carta1.codigo);
+    printf("População: %d\n", carta1.populacao);
+    printf("Área: %.2f\n", carta1.area);
+    printf("PIB: %.2f\n", carta1.pib);
+    printf("Pontos Turísticos: %d\n", carta1.pontosTuristicos);
+    printf("Densidade Populacional: %.2f\n", carta1.densidade);
+    printf("PIB per Capita: %.2f\n", carta1.pibPerCapita);
+
+    printf("\n--- Carta 2 ---\n");
+    printf("Código: %s\n", carta2.codigo);
+    printf("População: %d\n", carta2.populacao);
+    printf("Área: %.2f\n", carta2.area);
+    printf("PIB: %.2f\n", carta2.pib);
+    printf("Pontos Turísticos: %d\n", carta2.pontosTuristicos);
+    printf("Densidade Populacional: %.2f\n", carta2.densidade);
+    printf("PIB per Capita: %.2f\n", carta2.pibPerCapita);
+
+    return 0;
+}
